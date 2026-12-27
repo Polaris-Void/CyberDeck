@@ -10,7 +10,18 @@ A complete hacker-style desktop environment that ships as **one self-contained `
 
 Open it from `file://` or drop it on any static host (GitHub Pages included) and the whole console boots in your browser.
 
-![CyberDeck preview](preview.png)
+<img src="PREVIEW.png" alt="CyberDeck — hacker desktop console" width="100%">
+
+**v5 · 8 apps · 8 languages · ≈371 KiB**
+
+[![offline 100%](https://img.shields.io/badge/offline-100%25-0b7d72)](#)
+[![one HTML file](https://img.shields.io/badge/file-one%20HTML-2dd4bf)](#)
+[![no telemetry](https://img.shields.io/badge/telemetry-none-0b7d72)](#)
+[![zero dependencies](https://img.shields.io/badge/dependencies-0-2ea44f)](#)
+[![Persian and English](https://img.shields.io/badge/i18n-fa%20%C2%B7%20en-d4a72c)](#)
+[![Apache 2.0 license](https://img.shields.io/badge/license-Apache--2.0-blue)](#)
+
+**▶ [Open online](https://polaris-void.github.io/CyberDeck/)** · **⬇ [Download CyberDeck.html (v5)](https://github.com/Polaris-Void/CyberDeck/releases/download/v5/CyberDeck.html)** · [Features](#-features) · [Terminal quick start](#-terminal-quick-start)
 
 ---
 
@@ -25,6 +36,19 @@ Open it from `file://` or drop it on any static host (GitHub Pages included) and
 - **🛡️ Zero telemetry:** everything runs client-side; nothing ever leaves the browser.
 
 ---
+
+
+<table width="100%">
+<thead><tr><th align="left">App</th><th align="left">What it does</th></tr></thead><tbody>
+<tr><td align="left"><strong>Terminal</strong></td><td align="left">Virtual shell — <code>help</code>, <code>scan</code>, <code>trace</code>, <code>neofetch</code>, themes, app launching</td></tr>
+<tr><td align="left"><strong>Net Monitor</strong></td><td align="left">Live simulated network traffic</td></tr>
+<tr><td align="left"><strong>Net Map</strong></td><td align="left">~70-node global uplink grid with localized country labels</td></tr>
+<tr><td align="left"><strong>File System</strong></td><td align="left">Persistent virtual file system in <code>localStorage</code></td></tr>
+<tr><td align="left"><strong>Crypto Lab</strong></td><td align="left">WebCrypto hashes and codecs</td></tr>
+<tr><td align="left"><strong>Sys Monitor</strong></td><td align="left">Your real hardware telemetry, read locally</td></tr>
+<tr><td align="left"><strong>Radar Scope</strong></td><td align="left">Sweeping radar display</td></tr>
+<tr><td align="left"><strong>War Room</strong></td><td align="left">Per-country military AI, strikes, retaliation, AUTO WAR, DEFCON &amp; klaxon</td></tr>
+</tbody></table>
 
 ## 📋 System Requirements
 
@@ -84,3 +108,19 @@ The Sys Monitor reads your GPU string, cores, memory hints, connection and batte
 ## About
 
 CyberDeck is a love letter to the phosphor-green terminal era: CRT scanlines, matrix rain, blinking cursors and a world map that fights back. Boot it, snap some windows, start a war — and don't forget to try `neofetch`.
+
+## Project structure
+
+```
+CyberDeck/
+├── index.html    ← the whole console (≈371 KiB, runs offline)
+├── README.md     ← this file (English)
+├── README.FA.md  ← its Persian twin
+├── PREVIEW.png   ← console preview
+├── LICENSE       ← Apache License 2.0
+└── SECURITY.md   ← security policy & legal disclaimer
+```
+
+## License
+
+Released under the [Apache License 2.0](LICENSE); see [SECURITY.md](SECURITY.md) for the security policy and disclaimer.

@@ -10,7 +10,18 @@
 
 کافی است از `file://` بازش کنید یا روی هر هاست استاتیک (از جمله GitHub Pages) بگذارید تا کل کنسول داخل مرورگر شما بالا بیاید.
 
-![پیش‌نمایش سایبردک](preview.png)
+<img src="PREVIEW.FA.png" alt="سایبردک — کنسول دسکتاپ هکری" width="100%">
+
+**نسخهٔ ۵ · ۸ برنامه · ۸ زبان · ≈۳۷۱ کیلوبایت**
+
+[![آفلاین صددرصد](https://img.shields.io/badge/offline-100%25-0b7d72)](#)
+[![یک فایل HTML](https://img.shields.io/badge/file-one%20HTML-2dd4bf)](#)
+[![بدون داده‌برداری](https://img.shields.io/badge/telemetry-none-0b7d72)](#)
+[![بدون وابستگی](https://img.shields.io/badge/dependencies-0-2ea44f)](#)
+[![فارسی و انگلیسی](https://img.shields.io/badge/i18n-fa%20%C2%B7%20en-d4a72c)](#)
+[![مجوز آپاچی ۲](https://img.shields.io/badge/license-Apache--2.0-blue)](#)
+
+**▶ [بازکردن آنلاین](https://polaris-void.github.io/CyberDeck/)** · **⬇ [دانلود CyberDeck.html (نسخهٔ ۵)](https://github.com/Polaris-Void/CyberDeck/releases/download/v5/CyberDeck.html)**
 
 ---
 
@@ -25,6 +36,19 @@
 * 🛡️ **بدون تله‌متری:** همه‌چیز سمت کاربر اجرا می‌شود و هیچ داده‌ای از مرورگر خارج نمی‌شود.
 
 ---
+
+
+<table dir="rtl" width="100%">
+<thead><tr><th align="right">برنامه</th><th align="right">چه کار می‌کند</th></tr></thead><tbody>
+<tr><td align="right"><strong>پایانه</strong></td><td align="right">پوستهٔ مجازی — <code>help</code>، <code>scan</code>، <code>trace</code>، <code>neofetch</code>، تم‌ها و اجرای برنامه‌ها</td></tr>
+<tr><td align="right"><strong>مانیتور شبکه</strong></td><td align="right">ترافیک شبیه‌سازی‌شدهٔ زندهٔ شبکه</td></tr>
+<tr><td align="right"><strong>نقشهٔ شبکه</strong></td><td align="right">شبکهٔ جهانی حدود ۷۰ گره با برچسب کشورها به زبان رابط</td></tr>
+<tr><td align="right"><strong>سیستم فایل</strong></td><td align="right">سیستم فایل مجازی ماندگار در <code>localStorage</code></td></tr>
+<tr><td align="right"><strong>آزمایشگاه رمز</strong></td><td align="right">هش‌های WebCrypto و کدک‌ها</td></tr>
+<tr><td align="right"><strong>مانیتور سیستم</strong></td><td align="right">تله‌متری واقعی سخت‌افزار شما، خوانده‌شده به‌صورت محلی</td></tr>
+<tr><td align="right"><strong>رادار</strong></td><td align="right">نمایشگر رادار چرخان</td></tr>
+<tr><td align="right"><strong>اتاق جنگ</strong></td><td align="right">هوش نظامی هر کشور، حمله و پاسخ، AUTO WAR، DEFCON و آژیر</td></tr>
+</tbody></table>
 
 ## 📋 پیش‌نیازهای سیستم
 
@@ -84,3 +108,19 @@ open terminal|war|radar|settings
 ## درباره
 
 سایبردک یک نامهٔ عاشقانه به دوران پایانه‌های سبز فسفری است: خطوط اسکن CRT، بارش ماتریکس، مکان‌نمای چشمک‌زن و یک نقشهٔ جهان که جوابخش می‌دهد. بالا بیاوریدش، پنجره‌ها را اسنپ کنید، جنگی شروع کنید — و یادتان نرود `neofetch` را امتحان کنید.
+
+## ساختار پروژه
+
+```
+CyberDeck/
+├── index.html    ← کل کنسول (≈۳۷۱KB، آفلاین)
+├── README.md     ← مستندات (انگلیسی)
+├── README.FA.md  ← همین فایل، فارسی
+├── PREVIEW.png   ← پیش‌نمایش کنسول
+├── LICENSE       ← مجوز آپاچی ۲٫۰
+└── SECURITY.md   ← سیاست امنیتی و سلب مسئولیت حقوقی
+```
+
+## مجوز
+
+تحت [مجوز آپاچی ۲٫۰](LICENSE) منتشر شده است؛ سیاست امنیتی و سلب مسئولیت در [SECURITY.md](SECURITY.md) آمده است.
