@@ -80,7 +80,7 @@ neofetch             system summary card
 scan <ip>            simulated port sweep
 trace <ip>           route trace animation
 theme green|amber|ice|red
-open terminal|war|radar|settings
+open terminal|strike|radar|settings
 ```
 
 ---
@@ -93,7 +93,7 @@ Switch instantly from the globe button in the top bar or from Settings. Persian 
 
 ## ⚙️ Configuration
 
-- `GITHUB_REPO_URL` — the toolbar GitHub button opens the repository URL set in the source (empty = not linked).
+- `GITHUB_REPO_URL` — the toolbar GitHub button opens the repository URL set in the source.
 - **Settings app** — language, render quality, sound categories, map toggles, window commands, data wipe.
 - Everything persists in `localStorage`; **Settings → WIPE ALL DATA** resets the console completely.
 

@@ -574,8 +574,7 @@ function setEq(on){Settings.eq=on;saveSettings();Bg.resize();SysTray.sync();
 function setLogo(on){Settings.logo=on;saveSettings();document.body.classList.toggle('brand-on',on);
   SysTray.sync();Toast.show(I18N.t(on?'toast.logoOn':'toast.logoOff'),on?'ok':'warn','MAP');}
 
-/* GitHub link placeholder — TODO: set the real repository URL before publishing.
-   Left intentionally empty: the toolbar button reports "not linked" until set. */
+/* Toolbar GitHub button opens the project repository. */
 const GITHUB_REPO_URL='https://github.com/Polaris-Void/CyberDeck';
 
 const State={
@@ -820,7 +819,6 @@ en:{
   'lock.sub':'CONSOLE LOCKED / BIOMETRIC REQUIRED','lock.auth':'AUTHENTICATE',
   'hint':'LAUNCH BAY','clock.local':'LOCAL',
   'toast.ready':'CONSOLE READY — LAUNCH MODULES FROM THE DOCK',
-  'toast.gh':'GITHUB REPOSITORY NOT LINKED — PLACEHOLDER URL',
   'toast.fs':'FULLSCREEN BLOCKED BY BROWSER POLICY',
   'toast.lang':'INTERFACE LANGUAGE SET',
   'set.h.lang':'LANGUAGE','set.h.display':'DISPLAY','set.h.audio':'AUDIO',
@@ -877,7 +875,6 @@ fa:{
   'lock.sub':'کنسول قفل است / احراز بیومتریک لازم است','lock.auth':'احراز هویت',
   'hint':'خلیج پرتاب','clock.local':'محلی',
   'toast.ready':'کنسول آماده است — ماژول‌ها را از لانچر اجرا کنید',
-  'toast.gh':'مخزن گیت‌هاب هنوز متصل نشده — نشانی نمونه',
   'toast.fs':'تمام‌صفحه توسط سیاست مرورگر مسدود شد',
   'toast.lang':'زبان رابط کاربری تغییر کرد',
   'set.h.lang':'زبان','set.h.display':'نمایش','set.h.audio':'صدا',
@@ -934,7 +931,6 @@ ru:{
   'lock.sub':'КОНСОЛЬ ЗАБЛОКИРОВАНА / ТРЕБУЕТСЯ БИОМЕТРИЯ','lock.auth':'АУТЕНТИФИКАЦИЯ',
   'hint':'ЗОНА ЗАПУСКА','clock.local':'МЕСТ',
   'toast.ready':'КОНСОЛЬ ГОТОВА — ЗАПУСКАЙТЕ МОДУЛИ ИЗ ПАНЕЛИ',
-  'toast.gh':'РЕПОЗИТОРИЙ GITHUB НЕ ПОДКЛЮЧЁН — ПЛЕЙСХОЛДЕР',
   'toast.fs':'ПОЛНЫЙ ЭКРАН ЗАБЛОКИРОВАН ПОЛИТИКОЙ БРАУЗЕРА',
   'toast.lang':'ЯЗЫК ИНТЕРФЕЙСА ИЗМЕНЁН',
   'set.h.lang':'ЯЗЫК','set.h.display':'ДИСПЛЕЙ','set.h.audio':'ЗВУК',
@@ -991,7 +987,6 @@ zh:{
   'lock.sub':'控制台已锁定 / 需要生物识别','lock.auth':'身份验证',
   'hint':'发射舱','clock.local':'本地',
   'toast.ready':'控制台就绪 — 从启动器打开模块',
-  'toast.gh':'GITHUB 仓库尚未链接 — 占位地址',
   'toast.fs':'浏览器策略阻止了全屏',
   'toast.lang':'界面语言已切换',
   'set.h.lang':'语言','set.h.display':'显示','set.h.audio':'音频',
@@ -1048,7 +1043,6 @@ fr:{
   'lock.sub':'CONSOLE VERROUILLÉE / BIOMÉTRIE REQUISE','lock.auth':'AUTHENTIFIER',
   'hint':'BAIE DE LANCEMENT','clock.local':'LOCAL',
   'toast.ready':'CONSOLE PRÊTE — LANCEZ LES MODULES DEPUIS LE DOCK',
-  'toast.gh':'DÉPÔT GITHUB NON LIÉ — URL PROVISOIRE',
   'toast.fs':'PLEIN ÉCRAN BLOQUÉ PAR LA POLITIQUE DU NAVIGATEUR',
   'toast.lang':'LANGUE DE L\u2019INTERFACE CHANGÉE',
   'set.h.lang':'LANGUE','set.h.display':'AFFICHAGE','set.h.audio':'AUDIO',
@@ -1105,7 +1099,6 @@ de:{
   'lock.sub':'KONSOLE GESPERRT / BIOMETRIE ERFORDERLICH','lock.auth':'AUTHENTIFIZIEREN',
   'hint':'STARTRAMPE','clock.local':'LOKAL',
   'toast.ready':'KONSOLE BEREIT — MODULE VOM DOCK STARTEN',
-  'toast.gh':'GITHUB-REPO NOCH NICHT VERLINKT — PLATZHALTER-URL',
   'toast.fs':'VOLLBILD DURCH BROWSER-RICHTLINIE BLOCKIERT',
   'toast.lang':'SPRACHE DER OBERFLÄCHE GEÄNDERT',
   'set.h.lang':'SPRACHE','set.h.display':'ANZEIGE','set.h.audio':'AUDIO',
@@ -1162,7 +1155,6 @@ pt:{
   'lock.sub':'CONSOLE BLOQUEADO / BIOMETRIA NECESSÁRIA','lock.auth':'AUTENTICAR',
   'hint':'BAÍA DE LANÇAMENTO','clock.local':'LOCAL',
   'toast.ready':'CONSOLE PRONTO — ABRA OS MÓDULOS PELO DOCK',
-  'toast.gh':'REPOSITÓRIO GITHUB AINDA NÃO VINCULADO — URL PROVISÓRIA',
   'toast.fs':'TELA CHEIA BLOQUEADA PELA POLÍTICA DO NAVEGADOR',
   'toast.lang':'IDIOMA DA INTERFACE ALTERADO',
   'set.h.lang':'IDIOMA','set.h.display':'EXIBIÇÃO','set.h.audio':'ÁUDIO',
@@ -1219,7 +1211,6 @@ es:{
   'lock.sub':'CONSOLA BLOQUEADA / SE REQUIERE BIOMETRÍA','lock.auth':'AUTENTICAR',
   'hint':'BAHÍA DE LANZAMIENTO','clock.local':'LOCAL',
   'toast.ready':'CONSOLA LISTA — ABRE LOS MÓDULOS DESDE EL DOCK',
-  'toast.gh':'REPOSITORIO GITHUB AÚN SIN VINCULAR — URL PROVISIONAL',
   'toast.fs':'PANTALLA COMPLETA BLOQUEADA POR LA POLÍTICA DEL NAVEGADOR',
   'toast.lang':'IDIOMA DE LA INTERFAZ CAMBIADO',
   'set.h.lang':'IDIOMA','set.h.display':'PANTALLA','set.h.audio':'AUDIO',
@@ -3314,7 +3305,7 @@ const VFS={
       else st.push(seg);
     }
     let node={type:'dir',children:this.root.children};
-    for(const seg of parts){
+    for(const seg of st){
       if(node.type!=='dir'||!node.children[seg]){node=null;break}
       node=node.children[seg];
     }
@@ -3446,7 +3437,7 @@ function buildTerminal(body,inst){
     },
     uname(a){
       line('CyberDeck 6.2.0-cyberdeck #1 SMP PREEMPT (simulated kernel)','dim');
-      if(a.includes('-a'))line('x86_64 x86_64 x86_64 GNU/Linux — host: '+location.host||'local','dim2');
+      if(a.includes('-a'))line('x86_64 x86_64 x86_64 GNU/Linux — host: '+(location.host||'local'),'dim2');
     },
     ps(){DAEMONS.forEach(d=>line('  '+String(d.pid).padStart(5)+'  '+d.name.padEnd(16)+d.cpu.toFixed(1).padStart(6)+'%  '+d.state,'dim'))},
     top(){CMDS.ps();line("press 'q'... just kidding, this snapshot is static",'dim2')},
@@ -5061,8 +5052,7 @@ function init(){
   $('#b-gh').innerHTML=IC.gh;
   $('#b-gh').onclick=()=>{
     Snd.click();
-    if(GITHUB_REPO_URL)window.open(GITHUB_REPO_URL,'_blank','noopener');
-    else Toast.show(I18N.t('toast.gh'),'warn','GITHUB');
+    window.open(GITHUB_REPO_URL,'_blank','noopener');
   };
   document.addEventListener('pointerdown',e=>{
     if(!(e.target instanceof Element))return;
