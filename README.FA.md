@@ -21,7 +21,7 @@
 [![فارسی و انگلیسی](https://img.shields.io/badge/i18n-fa%20%C2%B7%20en-d4a72c)](#)
 [![مجوز آپاچی ۲](https://img.shields.io/badge/license-Apache--2.0-blue)](#)
 
-**▶ [بازکردن آنلاین](https://polaris-void.github.io/CyberDeck/)** · **⬇ [دانلود CyberDeck.html (نسخهٔ ۵)](https://github.com/Polaris-Void/CyberDeck/releases/download/v5/CyberDeck.html)**
+**▶ [بازکردن آنلاین](https://polaris-void.github.io/CyberDeck/)** · **⬇ [دانلود CyberDeck.html (نسخهٔ ۶)](https://github.com/Polaris-Void/CyberDeck/releases/download/V6/CyberDeck.html)**
 
 ---
 

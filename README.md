@@ -21,7 +21,7 @@ Open it from `file://` or drop it on any static host (GitHub Pages included) and
 [![Persian and English](https://img.shields.io/badge/i18n-fa%20%C2%B7%20en-d4a72c)](#)
 [![Apache 2.0 license](https://img.shields.io/badge/license-Apache--2.0-blue)](#)
 
-**▶ [Open online](https://polaris-void.github.io/CyberDeck/)** · **⬇ [Download CyberDeck.html (v5)](https://github.com/Polaris-Void/CyberDeck/releases/download/v5/CyberDeck.html)** · [Features](#-features) · [Terminal quick start](#-terminal-quick-start)
+**▶ [Open online](https://polaris-void.github.io/CyberDeck/)** · **⬇ [Download CyberDeck.html (V6)](https://github.com/Polaris-Void/CyberDeck/releases/download/V6/CyberDeck.html)** · [Features](#-features) · [Terminal quick start](#-terminal-quick-start)
 
 ---
 
