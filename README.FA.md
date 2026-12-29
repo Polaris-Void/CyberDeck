@@ -12,7 +12,7 @@
 
 <img src="PREVIEW.FA.png" alt="سایبردک — کنسول دسکتاپ هکری" width="100%">
 
-**نسخهٔ ۵ · ۸ برنامه · ۸ زبان · ≈۳۷۱ کیلوبایت**
+**نسخهٔ ۶ · ۸ برنامه · ۸ زبان · ≈۵۰۱ کیلوبایت**
 
 [![آفلاین صددرصد](https://img.shields.io/badge/offline-100%25-0b7d72)](#)
 [![یک فایل HTML](https://img.shields.io/badge/file-one%20HTML-2dd4bf)](#)
@@ -21,7 +21,7 @@
 [![فارسی و انگلیسی](https://img.shields.io/badge/i18n-fa%20%C2%B7%20en-d4a72c)](#)
 [![مجوز آپاچی ۲](https://img.shields.io/badge/license-Apache--2.0-blue)](#)
 
-**▶ [بازکردن آنلاین](https://polaris-void.github.io/CyberDeck/)** · **⬇ [دانلود CyberDeck.html (نسخهٔ ۶)](https://github.com/Polaris-Void/CyberDeck/releases/download/V6/CyberDeck.html)**
+**▶ [بازکردن آنلاین](https://polaris-void.github.io/CyberDeck/#lang=fa)** · **⬇ [دانلود CyberDeck.html (نسخهٔ ۶)](https://github.com/Polaris-Void/CyberDeck/releases/download/V6/CyberDeck.html)**
 
 ---
 
@@ -54,7 +54,7 @@
 
 * **مرورگر:** هر مرورگر مدرن (کروم، اج، فایرفاکس، سافاری).
 * **نصب:** هیچ — بدون ابزار بیلد و بدون نیاز به اینترنت.
-* **فونت:** گوگل‌فونت اختیاری است و در حالت آفلاین به فونت محلی برمی‌گردد.
+* **فونت:** چیزی برای نصب یا دانلود نیست — وزیرمتن داخل خود فایل تعبیه شده و فونت مونو فقط از فونت‌های نصب‌شده روی دستگاه استفاده می‌کند.
 
 ---
 
@@ -113,10 +113,11 @@ open terminal|strike|radar|settings
 
 ```
 CyberDeck/
-├── index.html    ← کل کنسول (≈۳۷۱KB، آفلاین)
+├── index.html    ← کل کنسول (≈۵۰۱KB، آفلاین)
 ├── README.md     ← مستندات (انگلیسی)
 ├── README.FA.md  ← همین فایل، فارسی
-├── PREVIEW.png   ← پیش‌نمایش کنسول
+├── PREVIEW.png   ← پیش‌نمایش کنسول (انگلیسی)
+├── PREVIEW.FA.png ← پیش‌نمایش کنسول (فارسی)
 ├── LICENSE       ← مجوز آپاچی ۲٫۰
 └── SECURITY.md   ← سیاست امنیتی و سلب مسئولیت حقوقی
 ```

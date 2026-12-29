@@ -12,7 +12,7 @@ Open it from `file://` or drop it on any static host (GitHub Pages included) and
 
 <img src="PREVIEW.png" alt="CyberDeck — hacker desktop console" width="100%">
 
-**v5 · 8 apps · 8 languages · ≈371 KiB**
+**V6 · 8 apps · 8 languages · ≈501 KiB**
 
 [![offline 100%](https://img.shields.io/badge/offline-100%25-0b7d72)](#)
 [![one HTML file](https://img.shields.io/badge/file-one%20HTML-2dd4bf)](#)
@@ -54,7 +54,7 @@ Open it from `file://` or drop it on any static host (GitHub Pages included) and
 
 - **Browser:** any modern browser (Chrome, Edge, Firefox, Safari).
 - **Installation:** none — no build tools, no network required.
-- **Fonts:** Google Fonts is optional; the console falls back to local fonts when offline.
+- **Fonts:** none to install and none downloaded — Vazirmatn (Persian) is embedded in the file; the mono face uses locally installed fonts only.
 
 ---
 
@@ -113,10 +113,11 @@ CyberDeck is a love letter to the phosphor-green terminal era: CRT scanlines, ma
 
 ```
 CyberDeck/
-├── index.html    ← the whole console (≈371 KiB, runs offline)
+├── index.html    ← the whole console (≈501 KiB, runs offline)
 ├── README.md     ← this file (English)
 ├── README.FA.md  ← its Persian twin
-├── PREVIEW.png   ← console preview
+├── PREVIEW.png   ← console preview (English)
+├── PREVIEW.FA.png ← console preview (Persian)
 ├── LICENSE       ← Apache License 2.0
 └── SECURITY.md   ← security policy & legal disclaimer
 ```
