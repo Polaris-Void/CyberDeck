@@ -3,7 +3,8 @@
 <head>
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#020503">
 <meta name="color-scheme" content="dark">
 <meta name="description" content="CyberDeck V6 - a single-file hacker desktop environment simulator. 8 languages, war room with country AI, alarm, fixed 1080p render (720p-4K selectable). Zero dependencies, zero build step.">
 <title>CyberDeck</title>
@@ -38,6 +39,7 @@
 html,body{height:100%;width:100%}
 body{
   background:#020503;color:var(--txt);font:12.5px/1.5 var(--font);overflow:hidden;
+  overscroll-behavior:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent;
   user-select:none;-webkit-user-select:none;cursor:default;
   -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
 }
@@ -60,7 +62,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--bord2)}
 .tabnum{font-variant-numeric:tabular-nums}
 
 /* ============================== BACKGROUND LAYERS ============================== */
-#bg-world,#bg-live,#bg-war,#bg-matrix{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none}
+#bg-world,#bg-live,#bg-war,#bg-matrix{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
 #bg-world{z-index:0}
 #bg-war{z-index:1}
 #bg-live{z-index:1}
@@ -235,7 +237,7 @@ body.dragging,body.dragging *{cursor:grabbing!important}
 .tout .ln{min-height:15px}
 .tin{display:flex;align-items:center;gap:0;padding-top:6px;flex:0 0 auto}
 .tin .pr{color:var(--g2);text-shadow:0 0 7px rgba(57,255,20,.4);white-space:nowrap;font-size:11px}
-.tin input{flex:1;background:none;border:0;padding:0 0 0 6px;font-size:11px;color:#eafff2;caret-color:var(--g2)}
+.tin input{flex:1;min-width:0;background:none;border:0;padding:0 0 0 6px;font-size:11px;color:#eafff2;caret-color:var(--g2)}
 .cursor{display:inline-block;width:7px;height:13px;background:var(--g2);vertical-align:-2px;
   animation:blink 1.1s steps(2) infinite;box-shadow:0 0 6px rgba(57,255,20,.6)}
 
@@ -458,6 +460,45 @@ body.fa .nm-nrow .st{letter-spacing:0}
 body.fa .fbars{grid-template-columns:1fr 96px}
 body.fa .fbars em{direction:rtl;text-align:right}
 body.fa .fbars .fb i{left:auto;right:0;background:linear-gradient(270deg,rgba(0,255,102,.25),var(--g1))}
+
+/* ============================== PHONES ==============================
+   The desktop chrome is wider than a phone: the top bar buttons and
+   the 9-app dock used to run off the right edge (unreachable), and
+   windows could not shrink below 320px. On narrow screens the bars
+   scroll sideways instead, the tray/systray stack above the dock,
+   and windows/snap zones fit the real viewport. */
+@media (max-width:760px){
+  #topbar{gap:6px;padding:0 calc(8px + env(safe-area-inset-right,0px)) 0 calc(8px + env(safe-area-inset-left,0px))}
+  #clocks,.sep,.grow{display:none}
+  .brand{font-size:10.5px;letter-spacing:.1em}
+  #tbtns{flex:1;min-width:0;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  #tbtns::-webkit-scrollbar{display:none}
+  .tb{flex:0 0 auto;height:26px;min-width:34px}
+  #dock{left:calc(8px + env(safe-area-inset-left,0px));right:calc(8px + env(safe-area-inset-right,0px));
+    bottom:calc(8px + env(safe-area-inset-bottom,0px));gap:8px;overflow-x:auto;scrollbar-width:none;
+    -webkit-overflow-scrolling:touch;padding:2px 2px 4px}
+  #dock::-webkit-scrollbar{display:none}
+  .chip{flex:0 0 54px}
+  #hint{left:10px;bottom:calc(88px + env(safe-area-inset-bottom,0px))}
+  #tray{right:8px;bottom:calc(88px + env(safe-area-inset-bottom,0px));max-width:calc(100vw - 16px)}
+  #systray{right:8px}
+  .schip{height:28px}
+  .tchip{height:30px}
+  .win{min-width:min(320px,calc(100vw - 8px));min-height:min(200px,calc(100dvh - 130px))}
+  .win-tb{height:34px;flex-basis:34px}
+  .wbtn{width:30px;height:26px}
+  #toasts{left:14px;right:14px;align-items:flex-end}
+  .toast{min-width:0;max-width:100%}
+  .rlist{flex-basis:132px}
+  .sctl{flex-basis:168px}
+  .nm-nodes{flex-basis:128px}
+  .lang-grid{grid-template-columns:repeat(2,1fr)}
+  .kv{grid-template-columns:92px 1fr}
+  .tin input,select.st-sel,.war-sel{font-size:16px} /* <16px zooms mobile Safari on focus */
+}
+@media (max-width:400px){
+  .brand span{font-size:0} /* logo only — the buttons need the room more */
+}
 </style>
 </head>
 <body>
@@ -576,7 +617,7 @@ try{
   const _hl=new URLSearchParams(location.hash.replace(/^#/,'' )).get('lang');
   if(['en','ru','zh','fa','fr','de','pt','es'].includes(_hl))Settings.lang=_hl;
 }catch(_){}
-function setEq(on){Settings.eq=on;saveSettings();Bg.resize();SysTray.sync();
+function setEq(on){Settings.eq=on;saveSettings();Bg.resize(true);SysTray.sync();
   Toast.show(I18N.t(on?'toast.eqOn':'toast.eqOff'),on?'ok':'warn','MAP');}
 function setLogo(on){Settings.logo=on;saveSettings();document.body.classList.toggle('brand-on',on);
   SysTray.sync();Toast.show(I18N.t(on?'toast.logoOn':'toast.logoOff'),on?'ok':'warn','MAP');}
@@ -753,7 +794,7 @@ const Gov={
     res=[720,1080,1440,2160].includes(+res)?+res:1080;
     Settings.res=res;saveSettings();
     this.H=res;
-    Bg.resize();Matrix.density();
+    Bg.resize(true);Matrix.density();
     const b=$('#s-rend');if(b)b.textContent=String(this.H);
   }
 };
@@ -2184,9 +2225,9 @@ const Bg={
       this.hx=e.clientX;this.hy=e.clientY;
     },{passive:true});
     /* repaint names whenever the language changes */
-    I18N.subs.add(()=>{if(Bg.world)Bg.resize()});
-    window.addEventListener('resize',()=>{Bg.resize();clearTimeout(Bg._rt);
-      Bg._rt=setTimeout(()=>Bg.resize(),240)});
+    I18N.subs.add(()=>{if(Bg.world)Bg.resize(true)});
+    window.addEventListener('resize',()=>{clearTimeout(Bg._rt);
+      Bg._rt=setTimeout(()=>Bg.resize(),160)});
   },
   mkArc(randT){
     const a=irand(0,CITIES.length-1);let b=irand(0,CITIES.length-1);
@@ -2199,8 +2240,9 @@ const Bg={
     const h=Math.min(vh*dpr,Gov.H),w=h*vw/vh;
     return {w:Math.round(w),h:Math.round(h)};
   },
-  resize(){
+  resize(force){
     const {w,h}=this.sizes();
+    if(!force&&this.world&&this.world.width===w&&this.world.height===h)return;
     for(const cv of [this.world,this.live,this.mtx,this.war]){cv.width=w;cv.height=h;}
     this.prings=MapDraw.project(w,h);
     MapDraw.paint(this.world.getContext('2d'),this.prings,w,h);
@@ -3208,6 +3250,8 @@ const WM={
      corners = quarter. Pointer (viewport coords) → desktop-relative. */
   zoneAt(px,py){
     const a=this.work();
+    if(innerWidth<=760){const pyr2=py-this.TBH;
+      return pyr2<=this.EDGE?'top':pyr2>=a.h-this.EDGE?'bottom':null}
     const pyr=py-this.TBH,W=innerWidth;
     const E=this.EDGE;
     const ch=Math.min(a.h*.28,170);
@@ -3309,7 +3353,7 @@ const WM={
     const hd=e.target;
     document.body.classList.add('dragging');
     try{hd.setPointerCapture(e.pointerId)}catch(_){}
-    const MINW=320,MINH=190;
+    const MINW=Math.min(320,innerWidth-8),MINH=Math.min(190,a.h);
     const mv=ev=>{
       let dx=ev.clientX-sx,dy=ev.clientY-sy;
       let x=r.x,y=r.y,w=r.w,h=r.h;
@@ -3345,7 +3389,7 @@ const WM={
   tile(){
     const vis=this.wins.filter(w=>!w.min);
     if(!vis.length){Toast.show(I18N.t('toast.noWins'),'warn','WM');return}
-    const n=vis.length,cols=Math.ceil(Math.sqrt(n)),rows=Math.ceil(n/cols);
+    const n=vis.length,cols=innerWidth<=760?1:Math.ceil(Math.sqrt(n)),rows=Math.ceil(n/cols);
     const a=this.work();
     const cw=Math.floor(a.w/cols),ch=Math.floor(a.h/rows);
     vis.forEach((w,i)=>{
@@ -5269,7 +5313,7 @@ const LangMenu={
   open(){
     this.build();
     const lm=$('#langmenu'),r=$('#b-lang').getBoundingClientRect();
-    lm.style.left=Math.min(r.left-6,innerWidth-190)+'px';
+    lm.style.left=Math.max(4,Math.min(r.left-6,innerWidth-190))+'px';
     lm.classList.add('open');
   },
   close(){const lm=$('#langmenu');if(lm)lm.classList.remove('open')},
@@ -5320,10 +5364,11 @@ const SysTray={
     if(tray){
       /* cap the tray so it can never reach the dock, THEN measure its
          (possibly wrapped) height and park the chip stack clear above it */
-      const d=$('#dock');
-      if(d)tray.style.maxWidth=Math.max(140,innerWidth-d.getBoundingClientRect().right-40)+'px';
+      const d=$('#dock'),mob=innerWidth<=760;
+      if(d)tray.style.maxWidth=mob?(innerWidth-16)+'px'
+        :Math.max(140,innerWidth-d.getBoundingClientRect().right-40)+'px';
       const h=tray.offsetHeight;
-      $('#systray').style.bottom=(h>0?16+h+12:16)+'px';
+      $('#systray').style.bottom=(mob?(h>0?96+h:88):(h>0?16+h+12:16))+'px';
     }
   }
 };
