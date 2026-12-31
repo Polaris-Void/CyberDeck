@@ -499,6 +499,19 @@ body.fa .fbars .fb i{left:auto;right:0;background:linear-gradient(270deg,rgba(0,
 @media (max-width:400px){
   .brand span{font-size:0} /* logo only — the buttons need the room more */
 }
+
+/* universal: touch-sized chrome on coarse pointers (TBH in JS mirrors 48px) */
+@media(pointer:coarse){
+  #topbar{height:48px}
+  #desktop{inset:48px 0 0 0}
+  .tb{height:40px;min-width:40px}
+  #langmenu{top:52px}
+  #langmenu button{padding:11px 12px;min-height:44px}
+  .wbtn{width:38px;height:34px}
+  .schip,.tchip{min-height:40px}
+  .tb.sq{min-width:40px}
+}
+
 </style>
 </head>
 <body>
@@ -3107,7 +3120,7 @@ document.addEventListener('pointerdown',e=>{
    / TILE commands. The work area is measured from the REAL chrome (top bar
    height, dock/tray strip) so maximized windows never overlap them. */
 const WM={
-  wins:[],zTop:20,seq:0,EDGE:22,TBH:34,
+  wins:[],zTop:20,seq:0,EDGE:22,TBH:(window.matchMedia&&matchMedia('(pointer:coarse)').matches)?48:34,
   byApp(appId){return this.wins.find(w=>w.appId===appId)},
   open(appId){
     const ex=this.byApp(appId);
