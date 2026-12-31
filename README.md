@@ -12,14 +12,14 @@ Open it from `file://` or drop it on any static host (GitHub Pages included) and
 
 <img src="PREVIEW.png" alt="CyberDeck — hacker desktop console" width="100%">
 
-**V6 · 8 apps · 8 languages · ≈501 KiB**
+**V6 · 8 apps + Settings · 8 languages · ≈504 KiB**
 
-[![offline 100%](https://img.shields.io/badge/offline-100%25-0b7d72)](#)
-[![one HTML file](https://img.shields.io/badge/file-one%20HTML-2dd4bf)](#)
-[![no telemetry](https://img.shields.io/badge/telemetry-none-0b7d72)](#)
-[![zero dependencies](https://img.shields.io/badge/dependencies-0-2ea44f)](#)
-[![Persian and English](https://img.shields.io/badge/i18n-fa%20%C2%B7%20en-d4a72c)](#)
-[![Apache 2.0 license](https://img.shields.io/badge/license-Apache--2.0-blue)](#)
+[![offline 100%](https://img.shields.io/badge/offline-100%25-0b7d72)](#-privacy)
+[![one HTML file](https://img.shields.io/badge/file-one%20HTML-2dd4bf)](#-how-to-use)
+[![no telemetry](https://img.shields.io/badge/telemetry-none-0b7d72)](#-privacy)
+[![zero dependencies](https://img.shields.io/badge/dependencies-0-2ea44f)](#-features)
+[![8 languages](https://img.shields.io/badge/i18n-8%20languages-d4a72c)](#-languages)
+[![Apache 2.0 license](https://img.shields.io/badge/license-Apache--2.0-blue)](#license)
 
 **▶ [Open online](https://polaris-void.github.io/CyberDeck/)** · **⬇ [Download CyberDeck.html (V6)](https://github.com/Polaris-Void/CyberDeck/releases/download/V6/CyberDeck.html)** · [Features](#-features) · [Terminal quick start](#-terminal-quick-start)
 
@@ -27,7 +27,7 @@ Open it from `file://` or drop it on any static host (GitHub Pages included) and
 
 ## ✨ Features
 
-- **🖥️ 8 working apps:** Terminal (virtual shell with `help`, `scan`, `trace`, `neofetch`), Net Monitor, Net Map (~70-node global uplink grid), File System (persistent VFS), Crypto Lab (WebCrypto hashes + codecs), Sys Monitor (your real hardware telemetry), Radar Scope and the War Room.
+- **🖥️ 8 working apps + Settings:** Terminal (virtual shell with `help`, `scan`, `trace`, `neofetch`), Net Monitor, Net Map (~70-node global uplink grid), File System (persistent VFS), Crypto Lab (WebCrypto hashes + codecs), Sys Monitor (your real hardware telemetry), Radar Scope, the War Room and Settings.
 - **🚀 War Room with per-country AI:** every country carries its own simulated military profile (ARMY / AIR / NAVY / NUCLEAR / CYBER), fires ballistic, drone, air, ground, naval and nuclear strikes, answers back with strength-scaled retaliation, and can fight itself in AUTO WAR mode.
 - **🪟 Windows-style snapping:** drag any window to the top/left/right/bottom edge or a corner for maximize/half/quarter, ghost preview included; MIN·ALL / MAX·ALL / TILE from the bottom tray.
 - **🌍 8 interface languages:** English (default), Русский, 中文, فارسی, Français, Deutsch, Português, Español — the entire UI, tooltips, terminal help and even country names on the maps flip instantly.
@@ -48,6 +48,7 @@ Open it from `file://` or drop it on any static host (GitHub Pages included) and
 <tr><td align="left"><strong>Sys Monitor</strong></td><td align="left">Your real hardware telemetry, read locally</td></tr>
 <tr><td align="left"><strong>Radar Scope</strong></td><td align="left">Sweeping radar display</td></tr>
 <tr><td align="left"><strong>War Room</strong></td><td align="left">Per-country military AI, strikes, retaliation, AUTO WAR, DEFCON &amp; klaxon</td></tr>
+<tr><td align="left"><strong>Settings</strong></td><td align="left">Language, render quality, sound categories, map toggles, data wipe</td></tr>
 </tbody></table>
 
 ## 📋 System Requirements
@@ -113,7 +114,7 @@ CyberDeck is a love letter to the phosphor-green terminal era: CRT scanlines, ma
 
 ```
 CyberDeck/
-├── index.html    ← the whole console (≈501 KiB, runs offline)
+├── index.html    ← the whole console (≈504 KiB, runs offline)
 ├── README.md     ← this file (English)
 ├── README.FA.md  ← its Persian twin
 ├── PREVIEW.png   ← console preview (English)

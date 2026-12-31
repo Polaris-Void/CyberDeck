@@ -601,6 +601,15 @@ const Store={
    settings — never auto-adjusts afterwards). All persisted. */
 const Settings=Object.assign({snd:true,crt:true,rain:true,lang:'en',vol:1,res:1080,
   eq:true,logo:false,scats:{ui:true,win:true,key:true,war:true}},Store.get('settings',{}));
+/* validate persisted settings: a hand-edited/corrupt localStorage entry must
+   never crash boot — wrong types fall back to the defaults above */
+{const _s=Settings,_b=(k,d)=>{if(typeof _s[k]!=='boolean')_s[k]=d};
+ _b('snd',true);_b('crt',true);_b('rain',true);_b('eq',true);_b('logo',false);
+ if(!['en','ru','zh','fa','fr','de','pt','es'].includes(_s.lang))_s.lang='en';
+ _s.vol=Number.isFinite(_s.vol)?Math.min(1,Math.max(0,_s.vol)):1;
+ if(![720,1080,1440,2160].includes(_s.res))_s.res=1080;
+ const _c=(_s.scats&&typeof _s.scats==='object'&&!Array.isArray(_s.scats))?_s.scats:{};
+ _s.scats={ui:_c.ui!==false,win:_c.win!==false,key:_c.key!==false,war:_c.war!==false};}
 /* one-time migration to schema v2: volume back to a full 100% and quality
    back to the 1080p default (older builds stored .85 / lower tiers) */
 const saveSettings=()=>Store.set('settings',{snd:Settings.snd,crt:Settings.crt,rain:Settings.rain,

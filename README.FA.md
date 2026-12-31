@@ -12,22 +12,23 @@
 
 <img src="PREVIEW.FA.png" alt="سایبردک — کنسول دسکتاپ هکری" width="100%">
 
-**نسخهٔ ۶ · ۸ برنامه · ۸ زبان · ≈۵۰۱ کیلوبایت**
+**نسخهٔ ۶ · ۸ برنامه + تنظیمات · ۸ زبان · ≈۵۰۴ کیلوبایت**
 
-[![آفلاین صددرصد](https://img.shields.io/badge/offline-100%25-0b7d72)](#)
-[![یک فایل HTML](https://img.shields.io/badge/file-one%20HTML-2dd4bf)](#)
-[![بدون داده‌برداری](https://img.shields.io/badge/telemetry-none-0b7d72)](#)
-[![بدون وابستگی](https://img.shields.io/badge/dependencies-0-2ea44f)](#)
-[![فارسی و انگلیسی](https://img.shields.io/badge/i18n-fa%20%C2%B7%20en-d4a72c)](#)
-[![مجوز آپاچی ۲](https://img.shields.io/badge/license-Apache--2.0-blue)](#)
+[![آفلاین صددرصد](https://img.shields.io/badge/offline-100%25-0b7d72)](#privacy-fa)
+[![یک فایل HTML](https://img.shields.io/badge/file-one%20HTML-2dd4bf)](#run-fa)
+[![بدون داده‌برداری](https://img.shields.io/badge/telemetry-none-0b7d72)](#privacy-fa)
+[![بدون وابستگی](https://img.shields.io/badge/dependencies-0-2ea44f)](#features-fa)
+[![۸ زبان](https://img.shields.io/badge/i18n-8%20languages-d4a72c)](#languages-fa)
+[![مجوز آپاچی ۲](https://img.shields.io/badge/license-Apache--2.0-blue)](#license-fa)
 
 **▶ [بازکردن آنلاین](https://polaris-void.github.io/CyberDeck/#lang=fa)** · **⬇ [دانلود CyberDeck.html (نسخهٔ ۶)](https://github.com/Polaris-Void/CyberDeck/releases/download/V6/CyberDeck.html)**
 
 ---
 
+<a name="features-fa"></a>
 ## ✨ قابلیت‌ها و ویژگی‌ها
 
-* 🖥️ **۸ اپلیکیشن کارا:** پایانه (پوستهٔ مجازی با `help`، `scan`، `trace`، `neofetch`)، پایش شبکه، نقشهٔ شبکه (~۷۰ گرهٔ ارتباط جهانی)، سیستم فایل (VFS ماندگار)، آزمایشگاه رمز (هش WebCrypto و کدک‌ها)، پایش سیستم (تله‌متری واقعی سخت‌افزار شما)، رادار و اتاق جنگ.
+* 🖥️ **۸ اپلیکیشن کارا + تنظیمات:** پایانه (پوستهٔ مجازی با `help`، `scan`، `trace`، `neofetch`)، پایش شبکه، نقشهٔ شبکه (~۷۰ گرهٔ ارتباط جهانی)، سیستم فایل (VFS ماندگار)، آزمایشگاه رمز (هش WebCrypto و کدک‌ها)، پایش سیستم (تله‌متری واقعی سخت‌افزار شما)، رادار، اتاق جنگ و تنظیمات.
 * 🚀 **اتاق جنگ با هوش مصنوعی هر کشور:** هر کشور پروفایل نظامی شبیه‌سازی‌شدهٔ خودش را دارد (زمینی / هوایی / دریایی / هسته‌ای / رایانشی)، موشک بالستیک، پهپاد، حملهٔ هوایی، زمینی، دریایی و هسته‌ای شلیک می‌کند، با تلافی هم‌اندازهٔ قدرتش پاسخ می‌دهد و در حالت «جنگ خودکار» کل کرهٔ زمین خودش می‌جنگد.
 * 🪟 **اسنپ کاملاً ویندوزی:** پنجره را به بالا/چپ/راست/پایین یا گوشه بکشید تا بیشینه/نیمه/ربع شود، با پیش‌نمایش نورافکن؛ «کوچک·همه / بزرگ·همه / چیدن» هم در سینی پایین در دسترس است.
 * 🌍 **۸ زبان رابط کاربری:** انگلیسی (پیش‌فرض)، Русский، 中文، فارسی، Français، Deutsch، Português، Español — کل رابط، تولتیپ‌ها، راهنمای پایانه و حتی نام کشورها روی نقشه‌ها در همان لحظه عوض می‌شوند.
@@ -48,6 +49,7 @@
 <tr><td align="right"><strong>مانیتور سیستم</strong></td><td align="right">تله‌متری واقعی سخت‌افزار شما، خوانده‌شده به‌صورت محلی</td></tr>
 <tr><td align="right"><strong>رادار</strong></td><td align="right">نمایشگر رادار چرخان</td></tr>
 <tr><td align="right"><strong>اتاق جنگ</strong></td><td align="right">هوش نظامی هر کشور، حمله و پاسخ، AUTO WAR، DEFCON و آژیر</td></tr>
+<tr><td align="right"><strong>تنظیمات</strong></td><td align="right">زبان، کیفیت رندر، دسته‌های صدا، کلیدهای نقشه و پاک‌سازی داده‌ها</td></tr>
 </tbody></table>
 
 ## 📋 پیش‌نیازهای سیستم
@@ -58,6 +60,7 @@
 
 ---
 
+<a name="run-fa"></a>
 ## 🚀 راهنمای استفاده
 
 ### ۱. اجرای محلی
@@ -85,6 +88,7 @@ open terminal|strike|radar|settings
 
 ---
 
+<a name="languages-fa"></a>
 ## 🌍 زبان‌ها
 
 از دکمهٔ کرهٔ زمین در نوار بالا یا از تنظیمات، در همان لحظه عوض کنید. فارسی (`FA`) کاملاً راست‌به‌چپ و با فونت وزیرمتن رندر می‌شود. زبان انتخابی بین بازدیدها حفظ می‌شود.
@@ -99,6 +103,7 @@ open terminal|strike|radar|settings
 
 ---
 
+<a name="privacy-fa"></a>
 ## 🔒 حریم خصوصی
 
 پایش سیستم، رشتهٔ GPU، هسته‌ها، نشانه‌های حافظه، اتصال و باتری را از APIهای استاندارد مرورگر و **فقط به‌صورت محلی** می‌خواند — هیچ چیزی هرگز آپلود نمی‌شود. تمام «فعالیت هکری» — از جمله همهٔ ارقام نظامی اتاق جنگ — شبیه‌سازی برای فضاسازی است.
@@ -113,7 +118,7 @@ open terminal|strike|radar|settings
 
 ```
 CyberDeck/
-├── index.html    ← کل کنسول (≈۵۰۱KB، آفلاین)
+├── index.html    ← کل کنسول (≈۵۰۴KB، آفلاین)
 ├── README.md     ← مستندات (انگلیسی)
 ├── README.FA.md  ← همین فایل، فارسی
 ├── PREVIEW.png   ← پیش‌نمایش کنسول (انگلیسی)
@@ -122,6 +127,7 @@ CyberDeck/
 └── SECURITY.md   ← سیاست امنیتی و سلب مسئولیت حقوقی
 ```
 
+<a name="license-fa"></a>
 ## مجوز
 
 تحت [مجوز آپاچی ۲٫۰](LICENSE) منتشر شده است؛ سیاست امنیتی و سلب مسئولیت در [SECURITY.md](SECURITY.md) آمده است.
